@@ -1,3 +1,5 @@
+<p align="center"><img src="public/logo.png" alt="Physical Execution Protocol logo" width="220"></p>
+
 # Physical Execution Protocol
 
 AI agents can reason, but they cannot walk to a place, look at it, and
