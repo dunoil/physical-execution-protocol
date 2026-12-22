@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical Execution Protocol, local demo</title>
+<style>
+:root{--bg:#0b1220;--card:#121c30;--line:#24365a;--text:#e8eef8;--muted:#9db0cc;--accent:#4cc2ff;--ok:#3ddc97;--warn:#ffb454;--err:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:clamp(24px,4vw,36px);margin:8px 0 4px}h2{font-size:19px;margin:0 0 8px}
+.sub{color:var(--muted);max-width:72ch;line-height:1.5}
+.banner{border:1px solid var(--warn);background:#2a2113;color:#ffe1b3;border-radius:12px;padding:12px 14px;margin:16px 0;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.step{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-weight:700}
+.step.done .num{background:var(--ok);color:#06251a;border-color:var(--ok)}
+.step.active .num{border-color:var(--accent);color:var(--accent)}
+.step p{color:var(--muted);margin:4px 0 10px;line-height:1.5}
+button{background:var(--accent);color:#04263c;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:42px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+pre{background:#0a0f1c;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.status{font-weight:700}.ok{color:var(--ok)}.err{color:var(--err)}.warn{color:var(--warn)}
+a{color:var(--accent)} .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}button{width:100%}}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted);font-size:12px;margin-right:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Physical Execution Protocol</h1>
+<p class="sub">AI agents request public-location verification, a human executor performs it, evidence is checked for metadata consistency, and payment settles through a capped Stellar channel with an issuer-signed receipt.</p>
+<div class="banner"><strong>Local demo, read this first.</strong> The flow below runs the real backend APIs on this machine with a <strong>seeded executor</strong>, <strong>synthetic evidence</strong>, and a <strong>local channel adapter</strong>. No Stellar transaction is created here, and physical presence is never claimed. Actual Stellar Testnet proof is shown separately at the bottom with explorer links.</div>
+<p id="boot" class="status">Loading demo session...</p>
+
+<section id="steps"></section>
+
+<section class="card">
+<span class="tag">Actual Stellar Testnet proof</span><span class="tag">Seeded executor</span><span class="tag">Synthetic photo</span>
+<h2 style="margin-top:10px">Committed Gate 4.1 testnet proof, read-only</h2>
+<p class="sub">This already happened on Stellar Testnet. Settlement was on CONSISTENT metadata verification, physical presence was not proven. The receipt below is verified offline against the issuer key pinned in the proof file, and a tampered copy is rejected.</p>
+<div id="proof"><p class="status">Loading proof...</p></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let boot=null,task=null,pkg=null,receipt=null;
+const LAT=-3.287697,LON=114.61394;
+const steps=[
+ ['Create task','Agent creates a public-location verification task: cap 5 USDC, base 3.2, waiting allowance sub-cap 0.8. Terms are immutable and hash-bound.','Create task',createTask],
+ ['Publish and accept','Agent publishes the task. The seeded demo executor accepts it.','Publish + seeded executor accepts',acceptTask],
+ ['Fund channel','Funding is allowed only after acceptance. Local adapter here, deterministic Stellar channel on testnet in the proof below.','Fund (local adapter)',fundTask],
+ ['Start work','Executor starts. The backend refuses start until funding is confirmed.','Start task',startTask],
+ ['Submit synthetic evidence','Seeded executor submits a synthetic PNG generated in your browser, checklist answer, claimed coordinates, and attestation. Labelled synthetic, never presence proof.','Submit synthetic evidence',submitEvidence],
+ ['Verify metadata','Server-side verification checks integrity and consistency. Executor cannot verify their own evidence, so the agent triggers it.','Verify evidence',verifyEvidence],
+ ['Settle','Payment revalidates VERIFIED, CONSISTENT, rule version, manifest, terms, recipient, and caps at the settlement boundary, then closes: 4.0 settled, 1.0 refunded in local units.','Settle',settleTask],
+ ['Signed receipt','Issuer-signed receipt binds task, terms, manifest, result, and transaction references. Verify it offline against the pinned issuer key, then watch a tampered copy fail.','Verify receipt + tamper test',verifyReceiptStep],
+];
+const wrap=$('#steps');
+steps.forEach((s,i)=>{
+ const el=document.createElement('section');el.className='card step';el.id='step'+i;
+ el.innerHTML=`<div class="num">${i+1}</div><div style="flex:1;min-width:0"><h2>${s[0]}</h2><p>${s[1]}</p><button id="btn${i}" disabled>${s[2]}</button><div id="out${i}"></div></div>`;
+ wrap.appendChild(el);
+});
+function out(i,html){$('#out'+i).innerHTML=html}
+function pre(i,obj){out(i,'<pre>'+escapeHtml(JSON.stringify(obj,null,2))+'</pre>')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function enable(i){steps.forEach((_,j)=>{$('#btn'+j).disabled=j!==i;$('#step'+j).classList.toggle('active',j===i)})}
+async function api(path,{method='GET',who='agent',body,form,idem}={}){
+ const p=boot[who];const headers={'x-principal-id':p.principalId,'x-api-key':p.apiKey};
+ if(idem)headers['idempotency-key']=idem;
+ let payload;
+ if(form)payload=form;else if(body!==undefined){headers['content-type']='application/json';payload=JSON.stringify(body)}
+ const r=await fetch(path,{method,headers,body:payload});
+ const data=await r.json().catch(()=>({error:{message:'non-JSON response'}}));
+ if(!r.ok)throw new Error((data.error?.code||r.status)+': '+(data.error?.message||data.message||'request failed'));
+ return data;
+}
+async function run(i,fn){
+ const btn=$('#btn'+i);btn.disabled=true;out(i,'<p class="status">Working...</p>');
+ try{await fn();$('#step'+i).classList.add('done');$('#step'+i).classList.remove('active');enable(i+1)}
+ catch(e){out(i,'<p class="status err">Error: '+escapeHtml(e.message)+'</p><p class="sub">Nothing was simulated. Fix the cause and retry this step.</p>');btn.disabled=false}
+}
+steps.forEach((s,i)=>{$('#btn'+i).onclick=()=>run(i,s[3])});
+async function createTask(){
+ const body={category:'public-location-verification',
+  description:'Verify the storefront is open and photograph the exterior signage.',
+  location:{latitude:LAT,longitude:LON,radiusMeters:100,label:'Demo storefront (synthetic demo)'},
+  requiredPhotos:[{id:'front',instruction:'Photograph the storefront front'}],
+  checklist:[{id:'open',question:'Is the storefront open?',answerType:'boolean'}],
+  deadline:new Date(Date.now()+3600000).toISOString(),
+  paymentTerms:{baseUnits:'32000000',allowanceSubcapUnits:'8000000',capUnits:'50000000',currency:boot.currency,recipient:boot.recipient},
+  safetyRestrictions:{publicAccessOnly:true,exteriorOnly:true,notes:'Public sidewalk only.'}};
+ const d=await api('/v1/tasks',{method:'POST',body,idem:'demo-task-'+Date.now()});
+ task=d.task;pre(0,{taskId:task.taskId,state:task.state,version:task.version,taskHash:task.taskHash,paymentTerms:task.paymentTerms});
+}
+async function acceptTask(){
+ let d=await api(`/v1/tasks/${task.taskId}/transitions`,{method:'POST',body:{to:'AVAILABLE',expectedVersion:task.version}});
+ task=d.task;
+ d=await api(`/v1/tasks/${task.taskId}/transitions`,{method:'POST',who:'executor',body:{to:'ACCEPTED',expectedVersion:task.version}});
+ task=d.task;pre(1,{state:task.state,version:task.version,executor:'executor-seeded-demo (seeded)',executorId:task.executorId});
+}
+async function fundTask(){
+ const d=await api(`/v1/tasks/${task.taskId}/fund`,{method:'POST',body:{},idem:'demo-fund-'+task.taskId});
+ pre(2,{...d,note:'Local adapter identifiers only. No Stellar transaction, no explorer link for local activity.'});
+ const t=await api(`/v1/tasks/${task.taskId}`);task=t.task;
+}
+async function startTask(){
+ const d=await api(`/v1/tasks/${task.taskId}/start`,{method:'POST',who:'executor',body:{expectedVersion:task.version}});
+ task=d.task||d;pre(3,{state:task.state,version:task.version});
+ const t=await api(`/v1/tasks/${task.taskId}`);task=t.task;
+}
+async function syntheticPng(){
+ const c=document.createElement('canvas');c.width=64;c.height=64;const x=c.getContext('2d');
+ x.fillStyle='#2b6cb0';x.fillRect(0,0,64,64);x.fillStyle='#fff';x.font='bold 11px sans-serif';
+ x.fillText('SYNTHETIC',4,28);x.fillText('DEMO',16,44);
+ return new Promise(r=>c.toBlob(r,'image/png'));
+}
+async function submitEvidence(){
+ const form=new FormData();
+ form.append('metadata',JSON.stringify({checklistAnswers:[{id:'open',answer:true}],
+  claimedLatitude:LAT,claimedLongitude:LON,attestation:true,
+  captureTimes:{front:Date.now()}}));
+ form.append('front',await syntheticPng(),'synthetic-demo.png');
+ const d=await api(`/v1/tasks/${task.taskId}/evidence`,{method:'POST',who:'executor',form,idem:'demo-evidence-'+task.taskId});
+ pkg=d.package;pre(4,{packageId:pkg.packageId,state:pkg.state||'submitted',manifestHash:pkg.manifestHash,evidence:'synthetic PNG generated in browser'});
+}
+async function verifyEvidence(){
+ const d=await api(`/v1/evidence/${pkg.packageId}/verify`,{method:'POST',body:{}});
+ pkg=d.package;pre(5,{result:pkg.result,ruleVersion:pkg.ruleVersion,meaning:'Metadata is consistent. Physical presence is not proven.'});
+ if(pkg.result!=='CONSISTENT')throw new Error('verification result is '+pkg.result+', settlement stays blocked');
+}
+async function settleTask(){
+ const d=await api(`/v1/tasks/${task.taskId}/settle`,{method:'POST',
+  body:{packageId:pkg.packageId,allowanceAuthorizedUnits:'8000000'},idem:'demo-settle-'+task.taskId});
+ receipt=d.receipt;
+ const t=await api(`/v1/tasks/${task.taskId}`);task=t.task;
+ pre(6,{state:d.state,taskState:task.state,settlementUnits:d.amountUnits,refundUnits:d.refundUnits,
+  localCloseReference:d.txHash,note:'Local adapter settlement. Actual testnet settlement is in the proof section below.'});
+}
+async function verifyReceiptStep(){
+ const r=await fetch('/demo/verify-receipt',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({receipt,source:'local'})}).then(x=>x.json());
+ const tampered=await fetch('/demo/verify-receipt',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({receipt:{...receipt,settlementUnits:'50000000'},source:'local'})}).then(x=>x.json());
+ out(7,'<pre>'+escapeHtml(JSON.stringify({receipt,verification:r,tamperedVerification:tampered},null,2))+'</pre>'+
+  (r.valid&&r.trusted&&!tampered.valid?'<p class="status ok">Receipt valid and trusted. Tampered copy rejected.</p>':'<p class="status err">Receipt verification did not pass as expected.</p>'));
+}
+async function loadProof(){
+ try{
+  const p=await fetch('/demo/proof').then(r=>{if(!r.ok)throw new Error('proof unavailable');return r.json()});
+  $('#proof').innerHTML=
+   '<p class="sub">'+escapeHtml(p.semantics)+'</p>'+
+   '<p>Channel: <a href="'+p.explorer.channel+'" target="_blank" rel="noreferrer">'+escapeHtml(p.channelId)+'</a><br>'+
+   'Funding tx: <a href="'+p.explorer.fundTx+'" target="_blank" rel="noreferrer">'+escapeHtml(p.fundTxHash)+'</a><br>'+
+   'Close tx: <a href="'+p.explorer.closeTx+'" target="_blank" rel="noreferrer">'+escapeHtml(p.closeTxHash)+'</a></p>'+
+   '<p>Verification: <strong>'+escapeHtml(p.verification.result)+'</strong> ('+escapeHtml(p.verification.ruleVersion)+') · Settlement units '+escapeHtml(p.settlementUnits)+' · Refund units '+escapeHtml(p.refundUnits)+'</p>'+
+   '<p class="status '+(p.receiptVerification.valid&&p.receiptVerification.trusted?'ok':'err')+'">Offline receipt verification: valid='+p.receiptVerification.valid+', trusted='+p.receiptVerification.trusted+'</p>'+
+   '<p class="status '+(!p.tamperedReceiptVerification.valid?'ok':'err')+'">Tampered receipt rejected: '+(!p.tamperedReceiptVerification.valid)+'</p>'+
+   '<pre>'+escapeHtml(JSON.stringify(p.receipt,null,2))+'</pre>';
+ }catch(e){$('#proof').innerHTML='<p class="status err">Proof unavailable: '+escapeHtml(e.message)+'</p>'}
+}
+(async()=>{
+ try{
+  boot=await fetch('/demo/bootstrap').then(r=>{if(!r.ok)throw new Error('bootstrap failed');return r.json()});
+  $('#boot').innerHTML='<span class="ok">Local demo session ready.</span> Agent and seeded executor credentials were generated for this run only.';
+  enable(0);
+ }catch(e){$('#boot').innerHTML='<span class="err">Demo unavailable: '+escapeHtml(e.message)+'</span>'}
+ loadProof();
+})();
+</script>
+</body>
+</html>

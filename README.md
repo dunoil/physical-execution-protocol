@@ -1,74 +1,224 @@
-# MinuteMint
+# Physical Execution Protocol
 
-Pay a human expert by the minute on Stellar. Deposit once, meter off chain, settle once.
+AI agents can reason, but they cannot walk to a place, look at it, and
+report back. Physical Execution Protocol is a narrow testnet MVP for
+that gap: an agent requests one public-location verification task, a
+human executor accepts it, evidence is checked for metadata consistency,
+and payment settles through a capped Stellar payment channel with an
+automatic refund of the unused remainder and an issuer-signed receipt
+anyone can verify offline.
 
-MinuteMint lets a buyer hire a tutor, consultant, or specialist for exactly the minutes they use. The buyer deposits a capped amount into a one-way payment channel contract on Stellar testnet. While the session runs, a meter signs cumulative off-chain commitments, one per minute, with no on-chain transaction per tick. When either side ends the session, one closing transaction pays the expert for the minutes used and automatically refunds the unused remainder to the buyer.
+This is a hackathon MVP on Stellar Testnet only. It is not production
+ready, it has no users or traction, and it does not prove physical
+presence. Settlement is based on CONSISTENT metadata verification of
+submitted evidence, nothing more.
 
-## Why this exists
+## The one task category
 
-Expert time is sold in rigid 30 or 60 minute blocks, but real questions often need seven minutes. Buyers refuse subscriptions and card holds for a short consult. Experts refuse to start without a payment guarantee. MinuteMint removes both blockers: the deposit is the guarantee, the cap is the buyer's protection, and the unused part comes back without asking anyone.
-
-The same rail serves AI agents. An agent that gets stuck can escalate to a human expert and pay per minute through the same channel, instead of failing or guessing.
-
-## Who it is for
-
-- Buyers: learners, founders, and operators who need a short, focused consult with a hard spending cap.
-- Experts: tutors, consultants, and specialists who want to sell small slices of time with guaranteed payment and no invoicing.
-- Agents: software that buys human judgment by the minute when it hits its limit.
-
-## The demo moment
-
-Deposit 5 units. The meter runs. The session stops at 3.2 units. One closing transaction lands on Stellar testnet: the expert receives exactly 3.2 and the buyer receives 1.8 back, automatically, with an explorer link as proof. That split is the whole product in ten seconds.
+Public-location verification only. Example: confirm what a public sign,
+storefront exterior, or notice board currently shows, against a
+structured checklist, with photo evidence and a reported location
+inside an agreed radius. Private property entry, people as subjects,
+and misrepresentation are outside the task policy.
 
 ## How it works
 
-1. The buyer funds a one-way channel contract (the official Stellar one-way-channel contract) with a capped deposit, an ed25519 commitment key, the expert as recipient, and a refund waiting period.
-2. Each minute, the buyer's client signs a cumulative commitment through the Machine Payments Protocol (MPP) session intent, using the official `@stellar/mpp` SDK. Commitments are off chain and free.
-3. The expert's server verifies each signature against the on-chain commitment key and keeps the highest commitment.
-4. On close, the server submits the highest commitment. The contract pays the expert the used amount and refunds the remainder to the buyer in the same transaction.
-5. If the expert never closes, the buyer can start closing and reclaim the remainder after the refund waiting period. Funds are never locked forever.
+1. An agent creates a task with immutable terms: category, location and
+   radius, checklist, deadline, safety restrictions, and payment terms
+   (base amount, waiting allowance sub-cap, total cap, recipient,
+   currency). All material fields are bound into a canonical task hash.
+2. An executor accepts. Only after acceptance is funding allowed.
+3. Funding deploys a one-way MPP session channel on Stellar Testnet
+   with the total cap locked in the contract. The channel identity is
+   deterministic and bound to the task and its terms, and the expected
+   contract ID is persisted before submission, so a crash after
+   deployment recovers the original channel instead of funding a second
+   one. Uncertain outcomes stay UNKNOWN and fail closed.
+4. The task can start only after funding is confirmed.
+5. The executor submits evidence: photos (JPEG or PNG, decoded in a
+   bounded worker), reported coordinates, and checklist answers. The
+   evidence package is immutable and hash-bound to the task.
+6. Deterministic verification returns CONSISTENT, INCONSISTENT, or
+   NEEDS_REVIEW. CONSISTENT means the metadata checks passed. It does
+   not mean presence was proven. An authenticated operator can resolve
+   NEEDS_REVIEW; the executor cannot verify their own evidence.
+7. Settlement revalidates eligibility from stored records at the
+   settlement boundary: task VERIFIED, outcome CONSISTENT, accepted
+   rule version, manifest hash, terms hash, recipient, currency, and
+   amounts within base, sub-cap, and cap. Caller-supplied status cannot
+   bypass these checks.
+8. One channel close pays base plus authorized allowance to the
+   executor and refunds cap minus settlement to the funder. An
+   Ed25519 issuer-signed receipt binds task, terms, evidence manifest,
+   verification result, rule version, amounts, asset, channel, and both
+   transaction hashes. Anyone can verify it offline against a pinned
+   issuer public key.
 
-Without Stellar, this product needs card holds and platform custody. The channel contract holds the deposit, enforces the cap, and splits settle and refund atomically. Remove Stellar and the guarantee disappears.
+Payment is fixed-dominant hybrid: a base amount for verified evidence
+plus a small capped waiting allowance. Pure per-minute metering was
+rejected for physical work because the executor would control the
+clock.
 
-## Scope
+## Why Stellar
 
-In scope for this hackathon build:
+The agent cannot hold a card, but it can fund a channel with a hard
+cap. The contract, not a platform, holds the deposit, enforces the
+cap, and splits settlement and refund atomically in one close.
+Cumulative signed commitments through the Machine Payments Protocol
+(MPP) session intent keep intermediate authorizations off chain.
+Testnet USDC from the Circle issuer is the settlement asset in the
+proofs below. Remove Stellar and the guarantee becomes platform
+custody and card holds.
 
-- Testnet session flow end to end: deposit, per-minute meter, close, settle and refund proof.
-- Buyer and expert surfaces: start a session, watch the meter, end the session, see the receipt with explorer links.
-- A text session room with a real payment meter.
-- Agent escalation mode: an agent client buys expert minutes through the same channel.
-- One-command demo script and a README a judge can follow from a clean clone.
-- Receipts that record minutes used, amount settled, amount refunded, channel contract ID, and transaction hashes.
+## Testnet proof
 
-Out of scope:
+Two end-to-end testnet runs are recorded in this repository. Both used
+a seeded executor and a synthetic demo photo, disclosed in the proof
+files. Presence was never claimed.
 
-- Mainnet and real money. Testnet only.
-- Video or voice calls. The session room is text; the payment meter is the product.
-- Expert discovery, ratings, scheduling, and marketplace ranking.
-- Custody, fiat on-ramps, and tax handling.
-- Dispute arbitration beyond the channel contract refund waiting period.
+Gate 4 run: cap 5, base 3.2, allowance 0.8, settlement 4.0, refund
+1.0 testnet USDC, task SETTLED, signed receipt, audit chain verified.
+Proof: `gate4/proof-gate4-usdc.json`, report `gate4/GATE4-REPORT.md`.
 
-## Status
+Gate 4.1 crash-recovery run: deployment succeeded, the process
+simulated a crash before recording the transaction hash, and restart
+recovered the original deterministic channel with no second funding.
+Channel `CCP6UTPJAEVBLGDEA7OVRW36PIINIKVKODO7JCLABSS5S4FVYKMEEOY3`,
+fund transaction
+`e78713c4e2ba5445e7c4181ca5bd9eeb21d920c0ce54429b87961796bfe2cd30`,
+close transaction
+`cc3f6fc75ecf5a03b2b60b5f335efcf42ea5df73eed05527a62affae9c5dec59`.
+Settlement 4.0, refund 1.0 testnet USDC. Proof:
+`gate4/proof-gate4.1-usdc.json`, report `gate4/GATE4.1-REPORT.md`.
+Note: in independent review, the Gate 4.1 fund transaction and receipt
+signature were verified against testnet records, while the close
+transaction and final balances rest on proof-file evidence and were not
+independently ledger-verified in that review.
 
-Build started 15 Dec 2026 for Stellar Hacks Full Orbit. Kill gate: the channel spike must work end to end on testnet by 17 Dec 2026, 12:00 WITA. Fallback if the channel fails but per-tick charge payments work: the same per-minute session paid with MPP charge per tick. Internal freeze target: 28 Dec 2026 WITA.
+Explorer links for both runs are inside the proof JSON files.
 
-See BUKTI.md for on-chain proof from the spike, and setup.sh for repeatable environment setup.
+## Verify it yourself, offline
 
-## Setup
-
-Requirements: Node 22 or newer, git. For building the channel contract WASM: Rust stable with the wasm32v1-none target and Stellar CLI. setup.sh installs what it can and prints what is missing.
+Requirements: Node 22 or newer. No secrets, funded accounts, Rust, or
+network access are needed for the offline checks after dependencies
+are installed.
 
 ```bash
-./setup.sh
-npm run spike
+npm ci --legacy-peer-deps
+npm test
+npm run verify:receipt
 ```
+
+`npm test` runs the full local suite across payment core, task
+lifecycle, evidence verification, settlement, crash recovery, and
+receipt attacks. `npm run verify:receipt` verifies the Gate 4.1 proof
+receipt offline: canonical hash, Ed25519 signature against the issuer
+public key pinned in the proof file, integer smallest-unit arithmetic,
+asset and issuer binding, and a tampered copy that must be rejected.
+Trust note: the embedded public key inside a receipt is never trusted
+by itself. Verification is only issuer authentication when the key is
+pinned independently, as the script does from the proof file. Always
+check the `trusted` result, not only `valid`.
+
+## Local demo surface
+
+```bash
+npm run demo
+# open http://127.0.0.1:4173/
+```
+
+The demo page walks the full flow through the real backend APIs:
+task creation, seeded executor acceptance, funding status, synthetic
+evidence submission, CONSISTENT verification, settlement, and signed
+receipt verification with a tamper test. It uses a seeded executor,
+synthetic evidence generated in the browser, and a local channel
+adapter, so no Stellar transaction is created and physical presence
+is never claimed. Actual Stellar Testnet proof is shown separately
+in the same page, read-only from the committed Gate 4.1 proof file,
+with explorer links and offline receipt verification.
+
+## Live testnet rerun prerequisites
+
+Reproducing a live run needs more than a clean clone, and is optional
+for judging the offline evidence:
+
+- Testnet accounts funded with XLM and testnet USDC, with USDC
+  trustlines, and their keys in a local gitignored `.demo-keys.json`.
+  Keys are never committed.
+- The one-way channel contract WASM built from the official
+  stellar-experimental/one-way-channel source, which needs Rust stable
+  with the wasm32v1-none target and Stellar CLI. `./setup.sh` prepares
+  this and prints what is missing.
+- Network access to Stellar Testnet Horizon and RPC, and to the Circle
+  testnet USDC faucet if balances run out.
+
+Live scripts: `scripts/gate4-live.mjs`, `scripts/gate4.1-live.mjs`.
+They create real testnet transactions. Do not point them at mainnet.
+
+## Architecture
+
+- `lib/payment.mjs`: Gate 1 commitment store. Atomic SQLite
+  transactions, idempotency, signer separation, fail-closed
+  authorization, reconciliation that never blindly resubmits.
+- `lib/task.mjs`, `lib/task-api.mjs`: task protocol, hashed API keys,
+  canonical task hash, audit hash-chain, lifecycle states, coordinate
+  privacy, immutable terms.
+- `lib/evidence.mjs`, `lib/evidence-api.mjs`, `lib/decode-worker.mjs`:
+  secure image intake, bounded decode workers, immutable evidence
+  packages, CONSISTENT / INCONSISTENT / NEEDS_REVIEW outcomes,
+  retention with audited deletion.
+- `lib/settlement.mjs`, `lib/settlement-api.mjs`: operator
+  authorization, eligibility revalidation, funding lifecycle,
+  persisted payment intents, crash recovery, refund exits.
+- `lib/stellar-channel.mjs`: deterministic channel identity, testnet
+  deploy, recovery probe, Horizon reconciliation.
+- `lib/receipt.mjs`: issuer-signed receipts and third-party
+  verification with strict arithmetic.
+
+Gate reports, threat models, and raw test output live in `gate1/`
+through `gate4/`.
+
+## Honest limitations
+
+- Testnet only. No mainnet, no real funds, no production hardening.
+- Seeded executor and synthetic demo photo in both proofs. Executor
+  identity is unverified, and there is no executor marketplace,
+  recruitment, or reputation system.
+- CONSISTENT is metadata consistency, not proof of physical presence.
+  GPS and checklist answers are probabilistic. Near-duplicate evidence
+  reuse is not detected.
+- Single shared SQLite database on one machine is a hard deployment
+  assumption. No TLS, no rate limiting.
+- Operator registration has no rotation or revocation. The demo
+  receipt issuer is ephemeral unless an operator configures a
+  persistent key, and key rotation and revocation are not implemented.
+- DISPUTED tasks freeze settlement with no resolution path yet.
+- Horizon deploy-transaction search scans recent operations; older
+  deployments beyond that window stay UNKNOWN for operator
+  reconciliation rather than risking a duplicate channel.
+- Existing-channel recovery checks instance existence and balance, not
+  yet WASM hash and constructor parameters.
+- The waiting allowance is authorized by the agent within its sub-cap;
+  waiting-time evidence is not verified in this MVP.
+- The demo web UI is local only, with a seeded executor, synthetic
+  evidence, and a local channel adapter. It is not a marketplace and
+  creates no Stellar transaction.
+
+## History
+
+The payment foundation began as MinuteMint, per-minute expert sessions
+on the same MPP channel rail, proven on testnet on 15 Dec 2026. The
+product direction then narrowed to physical execution for agents,
+reusing the proven channel, commitment, settlement, and refund core.
+Early spike proof remains in `BUKTI.md` and `spike/`.
 
 ## Credits
 
-- One-way channel contract: stellar-experimental/one-way-channel (Apache-2.0), used as deployed, not forked.
+- One-way channel contract: stellar-experimental/one-way-channel
+  (Apache-2.0), used as deployed, not forked.
 - Machine Payments Protocol SDK: @stellar/mpp and mppx.
 - Stellar SDK: @stellar/stellar-sdk.
+- Image decoding: jpeg-js and pngjs, exact pinned versions.
 
 ## License
 

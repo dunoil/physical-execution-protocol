@@ -1,18 +1,4 @@
 {
-  "name": "minutemint",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "description": "Pay a human expert by the minute on Stellar. Deposit once, meter off chain, settle once.",
-  "scripts": {
-    "spike": "NODE_USE_ENV_PROXY=0 node spike/channel-spike.mjs",
-    "spike:charge": "NODE_USE_ENV_PROXY=0 node spike/charge-spike.mjs",
-    "setup:demo": "NODE_USE_ENV_PROXY=0 node spike/setup-demo-accounts.mjs",
-    "spike:usdc": "NODE_USE_ENV_PROXY=0 node spike/channel-spike-usdc.mjs"
-  },
-  "engines": {
-    "node": ">=22"
-  },
   "dependencies": {
     "@stellar/mpp": "0.7.1",
     "@stellar/stellar-sdk": "16.4.1",
@@ -22,5 +8,22 @@
     "pngjs": "7.0.0",
     "undici": "7.16.0",
     "viem": "2.51.0"
-  }
+  },
+  "description": "Physical Execution Protocol: AI agents request public-location verification, humans execute, evidence is checked for metadata consistency, and payment settles through a capped Stellar Testnet channel with signed receipts.",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "physical-execution-protocol",
+  "private": true,
+  "scripts": {
+    "setup:demo": "NODE_USE_ENV_PROXY=0 node spike/setup-demo-accounts.mjs",
+    "spike": "NODE_USE_ENV_PROXY=0 node spike/channel-spike.mjs",
+    "spike:charge": "NODE_USE_ENV_PROXY=0 node spike/charge-spike.mjs",
+    "spike:usdc": "NODE_USE_ENV_PROXY=0 node spike/channel-spike-usdc.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "verify:receipt": "node scripts/verify-receipt.mjs",
+    "demo": "node scripts/demo.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
 }

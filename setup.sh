@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
-# MinuteMint repeatable setup. Safe to run again. Installs Node deps from the
-# lockfile, Stellar CLI from the official binary release script, and the Rust
-# toolchain needed to build the one-way-channel contract WASM.
-# Everything here is free and testnet only.
+# Physical Execution Protocol repeatable setup. Safe to run again.
+# Offline judging path needs only Node 22+ and: npm ci --legacy-peer-deps,
+# then npm test and npm run verify:receipt. No secrets or funded accounts.
+# This script additionally prepares the optional live testnet rerun: it
+# installs Node deps from the lockfile, Stellar CLI from the official
+# binary release script, and the Rust toolchain needed to build the
+# one-way-channel contract WASM. A live rerun also needs testnet accounts
+# funded with XLM and testnet USDC trustlines, keys in a local gitignored
+# .demo-keys.json (never committed), and network access to Stellar
+# Testnet Horizon/RPC. Everything here is free and testnet only.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -50,4 +56,5 @@ if command -v cargo >/dev/null 2>&1; then
   ls -l tools/one-way-channel/target/wasm32v1-none/release/channel.wasm
 fi
 
-echo "Setup done. Run the spike with: npm run spike"
+echo "Setup done. Offline checks: npm test && npm run verify:receipt"
+echo "Live testnet scripts (create testnet transactions): scripts/gate4-live.mjs, scripts/gate4.1-live.mjs"
