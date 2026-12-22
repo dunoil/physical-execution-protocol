@@ -1,0 +1,116 @@
+{
+  "gate": "4.1",
+  "network": "testnet",
+  "seededExecutor": true,
+  "syntheticDemoPhoto": true,
+  "semantics": "Settled on CONSISTENT metadata verification. Physical presence not proven.",
+  "issuer": {
+    "issuerId": "settlement-issuer",
+    "keyId": "65d13e80b4a6a673a092888862f69930",
+    "publicKey": "MCowBQYDK2VwAyEA8gfjmV3dAmNABxd2BUU+4DBT3Y0tNrBBbQMsBDfzXlc=",
+    "ephemeralDemoIssuer": true,
+    "trust": "Pin this public key independently of the receipt (config/audit/proof) before trusting."
+  },
+  "balancesBefore": {
+    "funderUsdc": "9.6000000",
+    "recipientUsdc": "10.4000000"
+  },
+  "taskId": "97d11e8c-acc8-421f-abc2-09dd185a6617",
+  "taskHash": "657a7af74aa2c010e1f4b1fb975f77d2fa989d3cb683efca1043a0c65ecfd7e3",
+  "crashSimulated": "after deployment, before channel/tx persistence",
+  "afterCrash": {
+    "state": "INTENDED",
+    "expectedChannelId": "CCP6UTPJAEVBLGDEA7OVRW36PIINIKVKODO7JCLABSS5S4FVYKMEEOY3",
+    "deploymentSalt": "8e21a96003fef83dc22ae1b0e6debc0dbaac5d3d4913928d7e1f4bb99110e120",
+    "txHashRecorded": null,
+    "fundCalls": 1
+  },
+  "funding": {
+    "opId": "4b1263e9-91e8-444a-9bf4-bfb986fe87c4",
+    "taskId": "97d11e8c-acc8-421f-abc2-09dd185a6617",
+    "kind": "FUND",
+    "state": "CONFIRMED",
+    "channelId": "CCP6UTPJAEVBLGDEA7OVRW36PIINIKVKODO7JCLABSS5S4FVYKMEEOY3",
+    "txHash": "e78713c4e2ba5445e7c4181ca5bd9eeb21d920c0ce54429b87961796bfe2cd30",
+    "amountUnits": "50000000",
+    "refundUnits": null,
+    "idempotentReplay": true,
+    "recovered": true
+  },
+  "fundCallsAfterRecovery": 1,
+  "evidencePackageId": "641b883d-deb5-421a-8717-6afe66c21f93",
+  "manifestHash": "1d25460ace061e031c315e43f494ef70057d212903a397c684af534b36bbfbc3",
+  "verification": {
+    "result": "CONSISTENT",
+    "ruleVersion": "gate3-rules-1"
+  },
+  "settlement": {
+    "opId": "cd17d067-d998-48b1-814d-1d0d4afbcf47",
+    "taskId": "97d11e8c-acc8-421f-abc2-09dd185a6617",
+    "kind": "SETTLE",
+    "state": "CONFIRMED",
+    "channelId": null,
+    "txHash": "cc3f6fc75ecf5a03b2b60b5f335efcf42ea5df73eed05527a62affae9c5dec59",
+    "amountUnits": "40000000",
+    "refundUnits": "10000000",
+    "idempotentReplay": false,
+    "receipt": {
+      "version": 2,
+      "network": "stellar:testnet",
+      "assetCode": "USDC",
+      "assetIssuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "taskId": "97d11e8c-acc8-421f-abc2-09dd185a6617",
+      "taskHash": "657a7af74aa2c010e1f4b1fb975f77d2fa989d3cb683efca1043a0c65ecfd7e3",
+      "evidenceManifestHash": "1d25460ace061e031c315e43f494ef70057d212903a397c684af534b36bbfbc3",
+      "verificationResult": "CONSISTENT",
+      "ruleVersion": "gate3-rules-1",
+      "channelId": "CCP6UTPJAEVBLGDEA7OVRW36PIINIKVKODO7JCLABSS5S4FVYKMEEOY3",
+      "fundTxHash": "e78713c4e2ba5445e7c4181ca5bd9eeb21d920c0ce54429b87961796bfe2cd30",
+      "closeTxHash": "cc3f6fc75ecf5a03b2b60b5f335efcf42ea5df73eed05527a62affae9c5dec59",
+      "settlementUnits": "40000000",
+      "refundUnits": "10000000",
+      "capUnits": "50000000",
+      "baseUnits": "32000000",
+      "allowanceAuthorizedUnits": "8000000",
+      "allowanceSubcapUnits": "8000000",
+      "termsHash": "a67aac8f0d232391b614a6e0b59059c8a255992a29f5dc4e7ccd2625c9328424",
+      "recipient": "GDXH2TDPHTPJVN576K4NGSQVM7JLZM2R7CNAKLNL55KTFQJMLSRLPCGO",
+      "currency": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "semantics": "Settled on CONSISTENT metadata verification. Physical presence not proven.",
+      "issuerId": "settlement-issuer",
+      "keyId": "65d13e80b4a6a673a092888862f69930",
+      "issuerPublicKey": "MCowBQYDK2VwAyEA8gfjmV3dAmNABxd2BUU+4DBT3Y0tNrBBbQMsBDfzXlc=",
+      "signature": "C35+fBCUjeMi11LXxdTxhj2BPKV0zx5/RzZDcxnx/3y5/AroF/RneauqK+EqZCOtsH+wLSWxbnUHGFwTWYhJDQ==",
+      "receiptHash": "3591b486a0017ab2e7a4c9956ce7047d4dccab8bb364e82408294f52795939df"
+    }
+  },
+  "taskState": "SETTLED",
+  "channelBalanceAfterClose": "0",
+  "balancesAfter": {
+    "funderUsdc": "5.6000000",
+    "recipientUsdc": "14.4000000"
+  },
+  "receiptVerification": {
+    "valid": true,
+    "trusted": true,
+    "errors": []
+  },
+  "tamperedReceiptVerification": {
+    "valid": false,
+    "trusted": true,
+    "errors": [
+      "settlement != base + allowance",
+      "receipt hash mismatch (tampered)",
+      "invalid issuer signature"
+    ]
+  },
+  "auditChain": {
+    "entries": 10,
+    "head": "c283848961e93e61e834df9a13fbbdb6c753ce1fbbe020e7b67faa34b6ca725a"
+  },
+  "explorer": {
+    "channel": "https://stellar.expert/explorer/testnet/contract/CCP6UTPJAEVBLGDEA7OVRW36PIINIKVKODO7JCLABSS5S4FVYKMEEOY3",
+    "fundTx": "https://stellar.expert/explorer/testnet/tx/e78713c4e2ba5445e7c4181ca5bd9eeb21d920c0ce54429b87961796bfe2cd30",
+    "closeTx": "https://stellar.expert/explorer/testnet/tx/cc3f6fc75ecf5a03b2b60b5f335efcf42ea5df73eed05527a62affae9c5dec59"
+  }
+}

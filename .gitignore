@@ -21,3 +21,10 @@ gate2/*.db
 # Gate 3 evidence runtime state (private photos never committed)
 evidence-files/
 gate3/*.db
+
+# Gate 4 runtime state
+gate4/*.db
+gate4/evidence-files/
+
+# Gate 4.1 runtime state
+gate4/evidence-files-41/

@@ -1,0 +1,88 @@
+{
+  "gate": 4,
+  "network": "testnet",
+  "seededExecutor": true,
+  "syntheticDemoPhoto": true,
+  "semantics": "Settled on CONSISTENT metadata verification. Physical presence not proven.",
+  "balancesBefore": {
+    "funderUsdc": "13.6000000",
+    "recipientUsdc": "6.4000000"
+  },
+  "taskId": "93f956db-48f7-4874-9351-f408a8003c21",
+  "taskHash": "2262362c26b69f1dfc933b4a76f070ba547db4301697d2ae044637b2d63ba435",
+  "funding": {
+    "opId": "aca30abf-fbd4-4d09-9fe5-33b6c0173cf3",
+    "taskId": "93f956db-48f7-4874-9351-f408a8003c21",
+    "kind": "FUND",
+    "state": "CONFIRMED",
+    "channelId": "CCAOAGO7L2XWKFIKOI56HPTQJJ47M25JWSWQFSYLLHYZFZ274O5PWPVB",
+    "txHash": "7d17d5a67978e2c96e8a308c21370c001cf55d0032537d9cb998b8d8b186c03e",
+    "amountUnits": "50000000",
+    "refundUnits": null,
+    "idempotentReplay": false
+  },
+  "evidencePackageId": "cd816072-4481-4611-9e7e-f81be927a29e",
+  "manifestHash": "6b0670d39c73f0b3b8a7197f0ac3d4a2f8b200e6fd5c2e16dda98f02546ae373",
+  "verification": {
+    "result": "CONSISTENT",
+    "ruleVersion": "gate3-rules-1"
+  },
+  "settlement": {
+    "opId": "9962f8ec-8eba-4afa-b897-5d60865a2c2d",
+    "taskId": "93f956db-48f7-4874-9351-f408a8003c21",
+    "kind": "SETTLE",
+    "state": "CONFIRMED",
+    "channelId": null,
+    "txHash": "42c74a83f309b36a5b5b920002c4095141f2a98132de4591453b93b3056bf2fe",
+    "amountUnits": "40000000",
+    "refundUnits": "10000000",
+    "idempotentReplay": false,
+    "receipt": {
+      "version": 1,
+      "network": "stellar:testnet",
+      "taskId": "93f956db-48f7-4874-9351-f408a8003c21",
+      "taskHash": "2262362c26b69f1dfc933b4a76f070ba547db4301697d2ae044637b2d63ba435",
+      "evidenceManifestHash": "6b0670d39c73f0b3b8a7197f0ac3d4a2f8b200e6fd5c2e16dda98f02546ae373",
+      "verificationResult": "CONSISTENT",
+      "ruleVersion": "gate3-rules-1",
+      "channelId": "CCAOAGO7L2XWKFIKOI56HPTQJJ47M25JWSWQFSYLLHYZFZ274O5PWPVB",
+      "fundTxHash": "7d17d5a67978e2c96e8a308c21370c001cf55d0032537d9cb998b8d8b186c03e",
+      "closeTxHash": "42c74a83f309b36a5b5b920002c4095141f2a98132de4591453b93b3056bf2fe",
+      "settlementUnits": "40000000",
+      "refundUnits": "10000000",
+      "capUnits": "50000000",
+      "baseUnits": "32000000",
+      "allowanceAuthorizedUnits": "8000000",
+      "recipient": "GDXH2TDPHTPJVN576K4NGSQVM7JLZM2R7CNAKLNL55KTFQJMLSRLPCGO",
+      "currency": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "semantics": "Settled on CONSISTENT metadata verification. Physical presence not proven.",
+      "receiptHash": "2b6b8667be4d18fb25b190be142bd3c627cda087dddee9ba9b6c5c5cd5a735d7"
+    }
+  },
+  "taskState": "SETTLED",
+  "channelBalanceAfterClose": "0",
+  "balancesAfter": {
+    "funderUsdc": "9.6000000",
+    "recipientUsdc": "10.4000000"
+  },
+  "receiptVerification": {
+    "valid": true,
+    "errors": []
+  },
+  "tamperedReceiptVerification": {
+    "valid": false,
+    "errors": [
+      "settlement + refund != cap",
+      "receipt hash mismatch (tampered)"
+    ]
+  },
+  "auditChain": {
+    "entries": 10,
+    "head": "43e16f31a6dd8ff44b0906e94536ee163b39d844750d5216498c7fbaae3390f5"
+  },
+  "explorer": {
+    "channel": "https://stellar.expert/explorer/testnet/contract/CCAOAGO7L2XWKFIKOI56HPTQJJ47M25JWSWQFSYLLHYZFZ274O5PWPVB",
+    "fundTx": "https://stellar.expert/explorer/testnet/tx/7d17d5a67978e2c96e8a308c21370c001cf55d0032537d9cb998b8d8b186c03e",
+    "closeTx": "https://stellar.expert/explorer/testnet/tx/42c74a83f309b36a5b5b920002c4095141f2a98132de4591453b93b3056bf2fe"
+  }
+}
