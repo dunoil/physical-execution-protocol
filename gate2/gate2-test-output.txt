@@ -1,0 +1,24 @@
+✔ valid creation, publish, accept, start lifecycle with audit chain (588.029505ms)
+✔ duplicate creation idempotent, duplicate key conflict, task id uniqueness (515.970346ms)
+✔ invalid parameters and unknown fields rejected (493.882121ms)
+✔ unauthorized agent and wrong role rejected (689.540993ms)
+✔ plaintext API key absence in persistent storage (498.336184ms)
+✔ invalid transitions, actor authorization, Gate 3 states unavailable via store and API (851.694483ms)
+✔ concurrent transitions: one winner, version conflict for loser (615.425133ms)
+✔ expiration deterministic, expired acceptance rejected, sweep (500.774288ms)
+✔ cancellation rules and dispute entry (519.190581ms)
+✔ payment terms immutable after creation, modification attempts rejected (596.100187ms)
+✔ restart persistence and database unavailable fail closed (1101.070481ms)
+✔ task hash canonical, consistent, changes with any material field (516.203666ms)
+✔ exact coordinates protected from unauthorized API responses (980.310433ms)
+✔ audit hash-chain tampering detected and fails closed (500.155279ms)
+✔ atomic rollback if audit-log insertion fails (499.996381ms)
+✔ API end to end: create, list, audit party-only (927.658773ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10578.611466

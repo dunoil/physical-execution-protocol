@@ -6,3 +6,18 @@ tools/one-way-channel/
 spike/.keys.json
 *.log
 .demo-keys.json
+
+# Gate 1 / 1.1 runtime state (never commit; proof JSON and reports stay tracked)
+gate1/*.db
+gate1/*.db-wal
+gate1/*.db-shm
+*.db-wal
+*.db-shm
+!gate1/*.log
+
+# Gate 2 runtime state
+gate2/*.db
+
+# Gate 3 evidence runtime state (private photos never committed)
+evidence-files/
+gate3/*.db

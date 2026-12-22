@@ -1,0 +1,66 @@
+{
+  "gate": 1,
+  "network": "testnet",
+  "taskHash": "40d89c0b2f80de3e685c0471f94c0edda265f7682f5c41f11f102be37a375bfb",
+  "terms": {
+    "baseUnits": "32000000",
+    "allowanceSubcapUnits": "8000000",
+    "allowanceAuthorizedUnits": "0",
+    "capUnits": "50000000",
+    "recipient": "GDXH2TDPHTPJVN576K4NGSQVM7JLZM2R7CNAKLNL55KTFQJMLSRLPCGO",
+    "currency": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+  },
+  "steps": {
+    "uploadWasmTx": "e7ec3d1e02798013d50e188a0cd387f9baed91519aaecee152232bd363b996e5",
+    "deployTx": "d5c1508e3bfcb4aea83ce99fdcbfe80c8fcf5a90b82a03e23770450cbe6902ad",
+    "closeTx": "c95030049b4aac02cb6e1b8d447b223f11a37da6a1dbf615fdeac6773c7a58e4"
+  },
+  "ticks": [
+    {
+      "tick": 1,
+      "cumulativeUnits": "8000000",
+      "bindingHash": "385b4a66ef4911c7af294657854773a4ab8befc98ab1c91f6e8831dcf0496f61"
+    },
+    {
+      "tick": 2,
+      "cumulativeUnits": "16000000",
+      "bindingHash": "5731e7180fe859205d89907118ef52d937f089e197e567b0488b008dab32ef10"
+    },
+    {
+      "tick": 3,
+      "cumulativeUnits": "24000000",
+      "bindingHash": "a77f0c7cfc14f0387da1c43160174d46960cb2231632e33b44b5909ec095ce1f"
+    },
+    {
+      "tick": 4,
+      "cumulativeUnits": "32000000",
+      "bindingHash": "1af9edd26bd55ff08dbb555c2899019b4f48784af3f2bc26f890611f6eef5032"
+    }
+  ],
+  "checks": {
+    "highestAfterRestart": "16000000",
+    "replayAfterRestart": "REPLAY",
+    "raiseAttempt": "UNAUTHORIZED_SIGNER",
+    "closeReconciliation": {
+      "txHash": "c95030049b4aac02cb6e1b8d447b223f11a37da6a1dbf615fdeac6773c7a58e4",
+      "status": "confirmed"
+    }
+  },
+  "balancesBefore": {
+    "buyerUsdc": "16.8000000",
+    "expertUsdc": "3.2000000"
+  },
+  "channelContract": "CCWTHXL77DTSQZZZZIO2NN7FJTJTBYS7ZUBIA3ZD4NLRTZ47GKFR2X3Y",
+  "channelBalanceAfterClose": "0",
+  "balancesAfter": {
+    "buyerUsdc": "13.6000000",
+    "expertUsdc": "6.4000000"
+  },
+  "settlementUnits": "32000000",
+  "refundUnits": "18000000",
+  "explorer": {
+    "channel": "https://stellar.expert/explorer/testnet/contract/CCWTHXL77DTSQZZZZIO2NN7FJTJTBYS7ZUBIA3ZD4NLRTZ47GKFR2X3Y",
+    "deployTx": "https://stellar.expert/explorer/testnet/tx/d5c1508e3bfcb4aea83ce99fdcbfe80c8fcf5a90b82a03e23770450cbe6902ad",
+    "closeTx": "https://stellar.expert/explorer/testnet/tx/c95030049b4aac02cb6e1b8d447b223f11a37da6a1dbf615fdeac6773c7a58e4"
+  }
+}

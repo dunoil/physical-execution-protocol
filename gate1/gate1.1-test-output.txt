@@ -1,0 +1,28 @@
+Gate 1.1 raw automated test output
+Date (UTC): 2026-12-22T13:32:40Z
+Node: v24.22.1
+Command: node --test test/gate1.test.mjs test/gate1.1-recovery.test.mjs
+Local fixtures only, no live testnet transactions.
+
+✔ signed-but-unreturned: crash after signing, recovery yields identical commitment (544.350399ms)
+✔ authorize monotonic cumulative and idempotent retry (7.071506ms)
+✔ replay and conflict rejected (4.669466ms)
+✔ over-cap, over-authorized allowance, non-allowlisted, unauthorized signer rejected (4.103108ms)
+✔ hybrid terms validation: base plus sub-cap cannot exceed cap (3.113194ms)
+✔ restart mid-session: highest survives, replay rejected after reopen (4.599271ms)
+✔ database unavailable fails closed, no signing path reached (35.516276ms)
+✔ concurrent multi-process requests: integrity holds, highest is max accepted (697.796092ms)
+✔ crash during persistence: uncommitted write rolled back (144.838686ms)
+✔ Horizon unavailable fails closed (5.059ms)
+✔ timeout-after-submission reconciliation: pending, confirmed, failed, never resubmit (4.393362ms)
+✔ SQLite MPP store adapter atomic update persists across reopen (5.737817ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1879.65452
+
+Exit code: 0

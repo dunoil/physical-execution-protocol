@@ -1,0 +1,33 @@
+Gate 2.1 test run 2026-12-22T13:39:44Z
+node v24.22.1
+✔ P1-1 agent A cannot read agent B task; owner read still works (1290.235754ms)
+✔ P1-1 unassigned executor discovery limited; cannot read another executor task (1493.490699ms)
+✔ P1-2 tampered material rejected by list endpoint, no mutation (1033.700749ms)
+✔ P1-2 tampered material rejected during idempotent replay; clean replay works (816.013ms)
+✔ P1-3 unauthorized cannot trigger lazy expiration; authorized can (851.188605ms)
+✔ P1-3 authorized owner publish on due CREATED task expires deterministically (837.989759ms)
+✔ valid creation, publish, accept, start lifecycle with audit chain (959.847102ms)
+✔ duplicate creation idempotent, duplicate key conflict, task id uniqueness (840.496685ms)
+✔ invalid parameters and unknown fields rejected (788.017554ms)
+✔ unauthorized agent and wrong role rejected (1161.289199ms)
+✔ plaintext API key absence in persistent storage (828.109705ms)
+✔ invalid transitions, actor authorization, Gate 3 states unavailable via store and API (1416.901603ms)
+✔ concurrent transitions: one winner, version conflict for loser (847.822441ms)
+✔ expiration deterministic, expired acceptance rejected, sweep (527.541243ms)
+✔ cancellation rules and dispute entry (518.707798ms)
+✔ payment terms immutable after creation, modification attempts rejected (587.129777ms)
+✔ restart persistence and database unavailable fail closed (1033.171166ms)
+✔ task hash canonical, consistent, changes with any material field (518.507127ms)
+✔ exact coordinates protected from unauthorized API responses (897.211052ms)
+✔ audit hash-chain tampering detected and fails closed (524.638664ms)
+✔ atomic rollback if audit-log insertion fails (522.771656ms)
+✔ API end to end: create, list, audit party-only (865.983683ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13118.937935
+EXIT:0
