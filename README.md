@@ -1,4 +1,4 @@
-<p align="center"><img src="public/logo.png" alt="Physical Execution Protocol logo" width="220"></p>
+<p align="center"><img src="public/logo-v2.png" alt="Physical Execution Protocol logo" width="220"></p>
 
 # Physical Execution Protocol
 
