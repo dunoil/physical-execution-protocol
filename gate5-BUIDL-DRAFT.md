@@ -53,7 +53,7 @@ acceptance, start only after confirmed funding. Crash recovery with
 fail-closed UNKNOWN states. Two end-to-end Stellar Testnet runs with
 settlement 4.0 and refund 1.0 testnet USDC from a 5 USDC cap, recorded
 in gate4/proof-gate4-usdc.json and gate4/proof-gate4.1-usdc.json.
-61 local tests across payment, task, evidence, settlement, recovery,
+64 local tests across payment, task, evidence, settlement, recovery,
 and receipt attacks. Offline receipt verification via
 npm run verify:receipt.
 
@@ -61,8 +61,9 @@ Disclosure: both testnet runs used a seeded executor and a synthetic
 demo photo. Settlement was based on CONSISTENT metadata verification.
 Physical presence was not proven and is not claimed. In independent
 review the Gate 4.1 fund transaction and receipt signature were
-verified against testnet records; the close transaction and final
-balances rest on proof-file evidence.
+verified against testnet records, and the close transaction was
+verified on Horizon testnet on 23 Dec 2026, ledger 6385098, channel
+debited 4.0 and 1.0 testnet USDC, recipient credited 4.0 and 1.0.
 
 ## How to run
 

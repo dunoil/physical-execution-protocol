@@ -2,6 +2,8 @@
 
 # Physical Execution Protocol
 
+[Demo video](https://youtu.be/O-MQPuZNWM8) | [BUIDL on DoraHacks](https://dorahacks.io/build/55995) | Stellar Hacks: Full Orbit
+
 AI agents can reason, but they cannot walk to a place, look at it, and
 report back. Physical Execution Protocol is a narrow testnet MVP for
 that gap: an agent requests one public-location verification task, a
@@ -92,12 +94,24 @@ close transaction
 `cc3f6fc75ecf5a03b2b60b5f335efcf42ea5df73eed05527a62affae9c5dec59`.
 Settlement 4.0, refund 1.0 testnet USDC. Proof:
 `gate4/proof-gate4.1-usdc.json`, report `gate4/GATE4.1-REPORT.md`.
-Note: in independent review, the Gate 4.1 fund transaction and receipt
-signature were verified against testnet records, while the close
-transaction and final balances rest on proof-file evidence and were not
-independently ledger-verified in that review.
+Verified on Horizon testnet on 23 Dec 2026: the Gate 4.1 close
+transaction succeeded in ledger 6385098, the channel was debited 4.0
+and 1.0 testnet USDC, and the recipient was credited 4.0 and 1.0.
+Check it yourself: [channel](https://stellar.expert/explorer/testnet/contract/CCP6UTPJAEVBLGDEA7OVRW36PIINIKVKODO7JCLABSS5S4FVYKMEEOY3),
+[fund transaction](https://stellar.expert/explorer/testnet/tx/e78713c4e2ba5445e7c4181ca5bd9eeb21d920c0ce54429b87961796bfe2cd30),
+[close transaction](https://stellar.expert/explorer/testnet/tx/cc3f6fc75ecf5a03b2b60b5f335efcf42ea5df73eed05527a62affae9c5dec59),
+[Horizon effects](https://horizon-testnet.stellar.org/transactions/cc3f6fc75ecf5a03b2b60b5f335efcf42ea5df73eed05527a62affae9c5dec59/effects?limit=50).
+Explorer links for both runs are also inside the proof JSON files.
 
-Explorer links for both runs are inside the proof JSON files.
+## Market signal
+
+Agents already hire humans for physical tasks. An early, not yet peer
+reviewed study of 303 RentAHuman bounties found 32.7 percent arrived
+through programmatic API or MCP channels with a median payment of 25
+US dollars, alongside six abuse classes (arXiv:2602.19514). That is a
+signal, not a market claim. Our answer is deliberately narrow: one
+public-location verification category, no entry into private property,
+no person as the subject, capped payment locked before work starts.
 
 ## Verify it yourself, offline
 
