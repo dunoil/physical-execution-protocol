@@ -74,6 +74,16 @@ Testnet USDC from the Circle issuer is the settlement asset in the
 proofs below. Remove Stellar and the guarantee becomes platform
 custody and card holds.
 
+## Screenshots
+
+![Flow diagram](public/screenshots/flow-diagram.png)
+
+![Demo flow, seeded executor and synthetic evidence](public/screenshots/demo-flow.png)
+
+![Evidence consistency check, synthetic evidence](public/screenshots/evidence-check.png)
+
+![Settlement proof on Stellar Testnet](public/screenshots/settlement-proof.png)
+
 ## Testnet proof
 
 Two end-to-end testnet runs are recorded in this repository. Both used
@@ -112,6 +122,21 @@ US dollars, alongside six abuse classes (arXiv:2602.19514). That is a
 signal, not a market claim. Our answer is deliberately narrow: one
 public-location verification category, no entry into private property,
 no person as the subject, capped payment locked before work starts.
+
+## How to run
+
+Node 22 or newer. Three judge commands, offline after install, no
+secrets needed:
+
+```bash
+npm ci --legacy-peer-deps
+npm test && npm run verify:receipt
+npm run demo
+```
+
+The demo opens a local page that walks the full task flow against the
+real backend with a seeded executor and synthetic evidence, labelled
+as such. Details below in Verify it yourself and Local demo surface.
 
 ## Verify it yourself, offline
 
