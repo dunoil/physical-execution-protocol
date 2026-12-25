@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physical Execution Protocol, live proof page</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#040820;color:#eaf4ff}main{max-width:920px;margin:auto;padding:32px 20px}img{max-width:100%;border-radius:16px}.logo{width:140px;display:block;margin:auto}h1{text-align:center}.badge{display:inline-block;background:#063a5e;color:#8fd8ff;padding:6px 12px;border-radius:999px}a{color:#39c2ff}.card{background:#0a1946;border:1px solid #155e8a;border-radius:18px;padding:20px;margin:20px 0}code{word-break:break-all}</style></head>
+<body><main>
+<img class="logo" src="logo.png" alt="Physical Execution Protocol logo">
+<h1>Physical Execution Protocol</h1>
+<p style="text-align:center"><span class="badge">READ ONLY PROOF PAGE</span> <span class="badge">STELLAR TESTNET</span></p>
+<p>AI agents hire humans for public-location verification, paid through a capped Stellar channel with issuer-signed receipts. This page is read only: no transaction is created here, no keys, no live marketplace. The demo run used a seeded executor and synthetic evidence. Consistency is not proof of presence.</p>
+<div class="card"><h2>Flow</h2><img src="flow-diagram.png" alt="Flow diagram"></div>
+<div class="card"><h2>Demo surface</h2><img src="demo-flow.png" alt="Demo flow, seeded executor and synthetic evidence"></div>
+<div class="card"><h2>Verified testnet settlement</h2>
+<p>Channel <code>CCP6UTPJAEVBLGDEA7OVRW36PIINIKVKODO7JCLABSS5S4FVYKMEEOY3</code></p>
+<p>Cap 5 testnet USDC. Settlement 4.0, refund 1.0. Close transaction verified on Horizon testnet, ledger 6385098.</p>
+<p><a href="https://stellar.expert/explorer/testnet/contract/CCP6UTPJAEVBLGDEA7OVRW36PIINIKVKODO7JCLABSS5S4FVYKMEEOY3">Channel on StellarExpert</a> |
+<a href="https://stellar.expert/explorer/testnet/tx/cc3f6fc75ecf5a03b2b60b5f335efcf42ea5df73eed05527a62affae9c5dec59">Close transaction</a> |
+<a href="https://youtu.be/O-MQPuZNWM8">Demo video</a> |
+<a href="https://github.com/dunoil/physical-execution-protocol">Run it yourself</a></p>
+<img src="settlement-proof.png" alt="Settlement proof"></div>
+<p>Judge commands: <code>npm ci --legacy-peer-deps</code>, <code>npm test</code>, <code>npm run verify:receipt</code>, <code>npm run demo</code>.</p>
+</main></body></html>

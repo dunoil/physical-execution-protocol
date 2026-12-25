@@ -2,7 +2,7 @@
 
 # Physical Execution Protocol
 
-[Demo video](https://youtu.be/O-MQPuZNWM8) | [BUIDL on DoraHacks](https://dorahacks.io/build/55995) | Stellar Hacks: Full Orbit
+[Live proof page](https://dunoil.github.io/physical-execution-protocol/) | [Demo video](https://youtu.be/O-MQPuZNWM8) | [BUIDL on DoraHacks](https://dorahacks.io/build/55995) | Stellar Hacks: Full Orbit
 
 AI agents can reason, but they cannot walk to a place, look at it, and
 report back. Physical Execution Protocol is a narrow testnet MVP for
@@ -83,6 +83,16 @@ custody and card holds.
 ![Evidence consistency check, synthetic evidence](public/screenshots/evidence-check.png)
 
 ![Settlement proof on Stellar Testnet](public/screenshots/settlement-proof.png)
+
+
+x402 on Stellar pays per request through a facilitator, which fits API
+calls. A physical task is different: the cap must be locked before the
+human starts work, intermediate authorizations stay off chain as
+cumulative commitments, and the unused remainder must refund
+automatically at close. That is exactly the MPP session channel model
+in the official Stellar agentic payments documentation
+(developers.stellar.org/docs/build/agentic-payments/mpp), so this
+protocol uses a session channel, not per-request payment.
 
 ## Testnet proof
 
