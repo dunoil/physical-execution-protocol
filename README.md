@@ -133,6 +133,8 @@ signal, not a market claim. Our answer is deliberately narrow: one
 public-location verification category, no entry into private property,
 no person as the subject, capped payment locked before work starts.
 
+The incumbent route is platform escrow. RentAHuman states its escrow is USD only, charges buyers an 18 percent fee on top of worker pay, and does not support crypto payouts (vendor claim, blog updated December 2026, https://rentahuman.ai/blog/future-of-work-ai-agents-as-employers). Physical Execution Protocol takes the other route: the cap is locked in a Stellar channel contract before the human starts, unused funds refund automatically at close, and the signed receipt can be verified by anyone. The first buyer is narrow on purpose: an agent operator who needs a public signboard or storefront checked today and cannot hand an agent a payment card. Physical demand is still small, so this starts with one category, not a marketplace.
+
 ## How to run
 
 Node 22 or newer. Three judge commands, offline after install, no
@@ -261,7 +263,7 @@ The payment foundation began as MinuteMint, per-minute expert sessions
 on the same MPP channel rail, proven on testnet on 15 Dec 2026. The
 product direction then narrowed to physical execution for agents,
 reusing the proven channel, commitment, settlement, and refund core.
-Early spike proof remains in `BUKTI.md` and `spike/`.
+Early spike proof remains in `history/BUKTI.md` and `history/spike/`.
 
 ## Credits
 

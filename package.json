@@ -16,10 +16,10 @@
   "name": "physical-execution-protocol",
   "private": true,
   "scripts": {
-    "setup:demo": "NODE_USE_ENV_PROXY=0 node spike/setup-demo-accounts.mjs",
-    "spike": "NODE_USE_ENV_PROXY=0 node spike/channel-spike.mjs",
-    "spike:charge": "NODE_USE_ENV_PROXY=0 node spike/charge-spike.mjs",
-    "spike:usdc": "NODE_USE_ENV_PROXY=0 node spike/channel-spike-usdc.mjs",
+    "setup:demo": "NODE_USE_ENV_PROXY=0 node history/spike/setup-demo-accounts.mjs",
+    "spike": "NODE_USE_ENV_PROXY=0 node history/spike/channel-spike.mjs",
+    "spike:charge": "NODE_USE_ENV_PROXY=0 node history/spike/charge-spike.mjs",
+    "spike:usdc": "NODE_USE_ENV_PROXY=0 node history/spike/channel-spike-usdc.mjs",
     "test": "node --test \"test/*.test.mjs\"",
     "verify:receipt": "node scripts/verify-receipt.mjs",
     "demo": "node scripts/demo.mjs"

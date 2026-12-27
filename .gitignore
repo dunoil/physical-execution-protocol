@@ -3,7 +3,7 @@ node_modules/
 .env.*
 !.env.example
 tools/one-way-channel/
-spike/.keys.json
+history/spike/.keys.json
 *.log
 .demo-keys.json
 
