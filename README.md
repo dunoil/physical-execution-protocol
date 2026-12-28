@@ -85,6 +85,8 @@ custody and card holds.
 ![Settlement proof on Stellar Testnet](public/screenshots/settlement-proof.png)
 
 
+## Why a session channel, not x402 per request
+
 x402 on Stellar pays per request through a facilitator, which fits API
 calls. A physical task is different: the cap must be locked before the
 human starts work, intermediate authorizations stay off chain as
