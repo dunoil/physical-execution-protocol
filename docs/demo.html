@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical Execution Protocol, interactive judge demo</title>
+<style>
+:root{--bg:#071224;--panel:#0d1d38;--line:#1d3a66;--text:#eaf2ff;--muted:#9db4d6;--accent:#38bdf8;--good:#34d399;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:30px;margin:8px 0 6px}.sub{color:var(--muted);line-height:1.55}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--accent);margin-right:6px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;opacity:.45;transition:opacity .4s}
+.step.active{opacity:1;border-color:var(--accent)}
+.step h2{font-size:18px;margin:0 0 8px}.step p{color:var(--muted);line-height:1.55;margin:6px 0}
+button{background:var(--accent);color:#04263b;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button.ghost{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
+.big{font-size:22px;font-weight:800}
+.good{color:var(--good)}.bad{color:var(--bad)}
+a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:8px 0}td{padding:6px 8px;border-bottom:1px solid var(--line)}td:first-child{color:var(--muted)}
+#verdict{font-size:20px;font-weight:800;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<span class="badge">INTERACTIVE JUDGE DEMO</span><span class="badge">STELLAR TESTNET</span><span class="badge">SEEDED EXECUTOR</span><span class="badge">SYNTHETIC EVIDENCE</span>
+<h1>An agent hires a human. The cap is locked before work starts.</h1>
+<p class="sub">Walk the real Gate 4.1 testnet run in your browser. Amounts, hashes and transactions below are the committed proof, and the signed receipt is verified locally on this page with WebCrypto. Nothing here sends a transaction. Consistency of evidence metadata is checked, physical presence is not claimed.</p>
+<button id="run">Run the task flow</button>
+
+<section class="step" id="s1"><h2>1. Task created, terms hashed</h2>
+<p>One public-location verification category. No private property entry, no person as the subject.</p>
+<p class="mono">taskHash 657a7af74aa2c010e1f4b1fb975f77d2fa989d3cb683efca1043a0c65ecfd7e3</p></section>
+
+<section class="step" id="s2"><h2>2. Cap locked in a Stellar channel</h2>
+<p>The funder deposits the full cap into a one-way MPP session channel before the human starts. The agent cannot overspend, the executor can see the money is real.</p>
+<table><tr><td>Cap locked</td><td class="big">5.0 testnet USDC</td></tr>
+<tr><td>Base pay</td><td>3.2</td></tr><tr><td>Allowance sub-cap</td><td>0.8</td></tr>
+<tr><td>Channel</td><td class="mono"><a href="https://stellar.expert/explorer/testnet/contract/CCP6UTPJAEVBLGDEA7OVRW36PIINIKVKODO7JCLABSS5S4FVYKMEEOY3">CCP6UTPJ...EEOY3</a></td></tr>
+<tr><td>Fund tx</td><td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/e78713c4e2ba5445e7c4181ca5bd9eeb21d920c0ce54429b87961796bfe2cd30">e78713c4...fe2cd30</a></td></tr></table></section>
+
+<section class="step" id="s3"><h2>3. Evidence checked for metadata consistency</h2>
+<p>Photo hash, timestamp window and location metadata are checked against the task terms. Result <b class="good">CONSISTENT</b> under rule version gate3-rules-1. That is metadata consistency, never proof of presence.</p>
+<p class="mono">manifestHash 1d25460ace061e031c315e43f494ef70057d212903a397c684af534b36bbfbc3</p></section>
+
+<section class="step" id="s4"><h2>4. Settlement and automatic refund</h2>
+<table><tr><td>Settled to executor</td><td class="big good">4.0 testnet USDC</td></tr>
+<tr><td>Refunded to funder</td><td class="big">1.0 testnet USDC</td></tr>
+<tr><td>Close tx, ledger 6385098</td><td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/cc3f6fc75ecf5a03b2b60b5f335efcf42ea5df73eed05527a62affae9c5dec59">cc3f6fc7...c5dec59</a></td></tr></table>
+<p>One close transaction batch-settles the cumulative commitment and refunds the unused remainder. No platform escrow, no 18 percent buyer fee, crypto payout native.</p></section>
+
+<section class="step" id="s5"><h2>5. Verify the signed receipt yourself</h2>
+<p>The issuer Ed25519 signature, receipt hash and integer arithmetic are checked in your browser against the pinned issuer key from the committed proof. Then try to cheat: raise the settlement and watch it fail.</p>
+<button id="verify" disabled>Verify receipt</button>
+<button id="tamper" class="ghost" disabled>Tamper: settlement 4.0 to 5.0</button>
+<div id="verdict"></div>
+<p class="mono" id="detail"></p></section>
+
+<p class="sub">Full proof, tests and how to run: <a href="https://github.com/dunoil/physical-execution-protocol">github.com/dunoil/physical-execution-protocol</a>. Read-only proof page: <a href="./">live proof</a>. Demo video: <a href="https://youtu.be/O-MQPuZNWM8">youtu.be/O-MQPuZNWM8</a>.</p>
+</main>
+<script>
+const RECEIPT={"version":2,"network":"stellar:testnet","assetCode":"USDC","assetIssuer":"GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5","taskId":"97d11e8c-acc8-421f-abc2-09dd185a6617","taskHash":"657a7af74aa2c010e1f4b1fb975f77d2fa989d3cb683efca1043a0c65ecfd7e3","evidenceManifestHash":"1d25460ace061e031c315e43f494ef70057d212903a397c684af534b36bbfbc3","verificationResult":"CONSISTENT","ruleVersion":"gate3-rules-1","channelId":"CCP6UTPJAEVBLGDEA7OVRW36PIINIKVKODO7JCLABSS5S4FVYKMEEOY3","fundTxHash":"e78713c4e2ba5445e7c4181ca5bd9eeb21d920c0ce54429b87961796bfe2cd30","closeTxHash":"cc3f6fc75ecf5a03b2b60b5f335efcf42ea5df73eed05527a62affae9c5dec59","settlementUnits":"40000000","refundUnits":"10000000","capUnits":"50000000","baseUnits":"32000000","allowanceAuthorizedUnits":"8000000","allowanceSubcapUnits":"8000000","termsHash":"a67aac8f0d232391b614a6e0b59059c8a255992a29f5dc4e7ccd2625c9328424","recipient":"GDXH2TDPHTPJVN576K4NGSQVM7JLZM2R7CNAKLNL55KTFQJMLSRLPCGO","currency":"CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA","semantics":"Settled on CONSISTENT metadata verification. Physical presence not proven.","issuerId":"settlement-issuer","keyId":"65d13e80b4a6a673a092888862f69930","issuerPublicKey":"MCowBQYDK2VwAyEA8gfjmV3dAmNABxd2BUU+4DBT3Y0tNrBBbQMsBDfzXlc=","signature":"C35+fBCUjeMi11LXxdTxhj2BPKV0zx5/RzZDcxnx/3y5/AroF/RneauqK+EqZCOtsH+wLSWxbnUHGFwTWYhJDQ==","receiptHash":"3591b486a0017ab2e7a4c9956ce7047d4dccab8bb364e82408294f52795939df"};
+const PINNED_KEY="MCowBQYDK2VwAyEA8gfjmV3dAmNABxd2BUU+4DBT3Y0tNrBBbQMsBDfzXlc=";
+function canon(v){if(v===null||typeof v!=="object")return JSON.stringify(v);if(Array.isArray(v))return "["+v.map(canon).join(",")+"]";return "{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canon(v[k])).join(",")+"}";}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function check(r){
+  const errors=[];
+  const base=BigInt(r.baseUnits),allow=BigInt(r.allowanceAuthorizedUnits),sub=BigInt(r.allowanceSubcapUnits),
+        settle=BigInt(r.settlementUnits),refund=BigInt(r.refundUnits),cap=BigInt(r.capUnits);
+  if(allow>sub)errors.push("allowance exceeds sub-cap");
+  if(settle!==base+allow)errors.push("settlement != base + allowance");
+  if(settle>cap)errors.push("settlement exceeds cap");
+  if(refund!==cap-settle)errors.push("refund != cap - settlement");
+  const {receiptHash,...withSig}=r;
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(canon(withSig)));
+  if(hex(digest)!==r.receiptHash)errors.push("receipt hash mismatch (tampered)");
+  const {signature,...body}=withSig;
+  try{
+    const key=await crypto.subtle.importKey("spki",b64(PINNED_KEY),{name:"Ed25519"},false,["verify"]);
+    const ok=await crypto.subtle.verify({name:"Ed25519"},key,b64(r.signature),new TextEncoder().encode(canon(body)));
+    if(!ok)errors.push("invalid issuer signature");
+  }catch(e){errors.push("signature verification unavailable in this browser");}
+  return errors;
+}
+async function show(r,label){
+  const errors=await check(r);
+  const v=document.getElementById("verdict"),d=document.getElementById("detail");
+  if(errors.length===0){v.textContent=label+": VALID, trusted pinned issuer";v.className="good";d.textContent="arithmetic ok, receipt hash ok, Ed25519 signature ok";}
+  else{v.textContent=label+": REJECTED";v.className="bad";d.textContent=errors.join("; ");}
+}
+document.getElementById("run").onclick=async()=>{
+  document.getElementById("run").disabled=true;
+  for(const id of ["s1","s2","s3","s4","s5"]){
+    document.getElementById(id).classList.add("active");
+    document.getElementById(id).scrollIntoView({behavior:"smooth",block:"center"});
+    await new Promise(r=>setTimeout(r,900));
+  }
+  document.getElementById("verify").disabled=false;
+  document.getElementById("tamper").disabled=false;
+};
+document.getElementById("verify").onclick=()=>show(RECEIPT,"Receipt");
+document.getElementById("tamper").onclick=()=>show({...RECEIPT,settlementUnits:"50000000"},"Tampered receipt");
+</script>
+</body>
+</html>

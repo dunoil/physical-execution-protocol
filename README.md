@@ -2,7 +2,7 @@
 
 # Physical Execution Protocol
 
-[Live proof page](https://dunoil.github.io/physical-execution-protocol/) | [Demo video](https://youtu.be/O-MQPuZNWM8) | [BUIDL on DoraHacks](https://dorahacks.io/build/55995) | Stellar Hacks: Full Orbit
+[Interactive judge demo](https://dunoil.github.io/physical-execution-protocol/demo.html) | [Live proof page](https://dunoil.github.io/physical-execution-protocol/) | [Demo video](https://youtu.be/O-MQPuZNWM8) | [BUIDL on DoraHacks](https://dorahacks.io/build/55995) | Stellar Hacks: Full Orbit
 
 AI agents can reason, but they cannot walk to a place, look at it, and
 report back. Physical Execution Protocol is a narrow testnet MVP for
